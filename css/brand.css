@@ -7,30 +7,40 @@
   --brand-navy: #122464;
 
   /* COLOR 2: Vibrant Blue (#1D74B3) - Primary actions, active highlights & banners */
-  --brand-blue: #1d74b3;
+  --brand-blue: #1D74B3;
 
   /* COLOR 3: Pure White (#FFFFFF) - Cards, typography & surfaces */
-  --brand-white: #ffffff;
+  --brand-white: #FFFFFF;
 
   /* COLOR 4: Cyan Accent (#A0D7E7) - Subtle borders, highlights & active pills */
-  --brand-cyan: #a0d7e7;
+  --brand-cyan: #A0D7E7;
 
   /* COLOR 5: Gold (#D98E16) - "To Receive" pending badges & warning alerts */
-  --brand-gold: #d98e16;
+  --brand-gold: #D98E16;
 
   /* Neutral UI & Status Colors */
-  --surface-page: #f4f7fb;
-  --surface-border: #e1e8f2;
-  --text-main: #122464;
-  --text-muted: #64748b;
-  --status-green: #1b8a5a;
-  --status-green-bg: #eefaf3;
-  --status-gold-bg: #fef6e9;
-  --status-red: #c53b3b;
-  --status-red-bg: #fdf2f2;
+  --surface-page: #F4F8FC;
+  --surface-border: #DCE6F2;
+  --surface-card-border: #CFE0F0;
+  --text-main: #1E2659;
+  --text-body: #334155;
+  --text-muted: #64748B;
+  --status-green: #166534;
+  --status-green-bg: #DCFCE7;
+  --status-gold: #B45309;
+  --status-gold-bg: #FEF3C7;
+  --status-red: #991B1B;
+  --status-red-bg: #FEE2E2;
+
   /* Translucent glass fills for frosted panels (used by the landing page) */
-  --glass-surface: rgba(18, 36, 100, 0.58);
-  --glass-stroke: rgba(255, 255, 255, 0.18);
+  --glass-surface: rgba(18, 36, 100, 0.62);
+  --glass-stroke: rgba(255, 255, 255, 0.2);
+
+  /* Shared Workspace Shell Tokens (Unified across Donor & Admin) */
+  --topbar-height: 74px;
+  --sidebar-width: 246px;
+  --card-radius: 14px;
+  --control-radius: 10px;
 }
 
 /* Universal reset shared by every page */
@@ -49,6 +59,24 @@ html {
 body {
   font-family: "Poppins", sans-serif;
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
 }
 
 /* Utility: hides a screen, tab or modal */
@@ -83,37 +111,57 @@ body {
 .btn-return-home:hover {
   background: var(--brand-blue);
   color: var(--brand-white);
-  transform: translateY(-1.5px);
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
-   VIEW 2: PUBLIC TRANSPARENCY WORKSPACE
+   TABLES & STATUS BADGES
    ========================================================================== */
 .table-container {
   overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.table-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
 }
 
 /* Badges */
 .badge-pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
 }
 
 .badge-to-receive {
   background: var(--status-gold-bg);
-  color: var(--brand-gold);
-  border: 1px solid rgba(217, 142, 22, 0.35);
+  color: var(--status-gold);
+  border: 1px solid #fde68a;
 }
 
 .badge-received {
   background: var(--status-green-bg);
   color: var(--status-green);
-  border: 1px solid rgba(27, 138, 90, 0.25);
+  border: 1px solid #bbf7d0;
+}
+
+.badge-distributed {
+  background: var(--status-red-bg);
+  color: var(--status-red);
+  border: 1px solid #fecaca;
 }
 
 /* Form Fields */
@@ -126,9 +174,9 @@ body {
 }
 
 .form-group label {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
-  color: var(--brand-navy);
+  color: var(--text-main);
 }
 
 .form-group input,
@@ -137,12 +185,18 @@ body {
   width: 100%;
   border: 1.5px solid var(--surface-border);
   background: var(--brand-white);
-  border-radius: 10px;
+  border-radius: var(--control-radius);
   padding: 10px 14px;
   font-family: inherit;
   font-size: 13px;
+  font-weight: 400;
   color: var(--text-main);
-  transition: all 0.15s ease;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #94a3b8;
 }
 
 .form-group input:focus,
@@ -150,49 +204,73 @@ body {
 .form-group textarea:focus {
   border-color: var(--brand-blue);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(29, 116, 179, 0.15);
+  box-shadow: 0 0 0 3px rgba(29, 116, 179, 0.14);
 }
 
 /* ==========================================================================
    MODAL DIALOGS
    ========================================================================== */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalCardPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(18, 36, 100, 0.65);
+  background: rgba(15, 29, 77, 0.56);
   backdrop-filter: blur(5px);
   z-index: 500;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  animation: modalFadeIn 0.18s ease-out;
 }
 
 .modal-card {
   background: var(--brand-white);
-  border-radius: 22px;
-  width: min(100%, 520px);
+  border-radius: 16px;
+  width: min(100%, 540px);
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 20px 50px rgba(18, 36, 100, 0.35);
+  box-shadow: 0 22px 54px rgba(15, 29, 77, 0.28);
   border: 1px solid var(--surface-border);
   position: relative;
+  animation: modalCardPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .modal-header {
-  padding: 20px 24px;
-  border-bottom: 1.5px solid var(--surface-border);
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--surface-border);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 16px;
 }
 
 .modal-header h3 {
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--brand-navy);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.25;
 }
 
 .modal-body {
-  padding: 24px;
+  padding: 22px 24px 24px;
 }
