@@ -1,504 +1,780 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SafeStay Connect | Admin Management Workspace</title>
-  <!-- Google Fonts: Poppins (Official Font: Bold Intro Headers + Thin/Light Subtext) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300&display=swap" rel="stylesheet" />
-  
-  <!-- STYLESHEET: Shared brandkit: variables, resets, modals, badges -->
-  <link rel="stylesheet" href="css/brand.css" />
-  <!-- STYLESHEET: Admin workspace layout & components -->
-  <link rel="stylesheet" href="css/admin.css" />
-</head>
-<body class="view-admin">
-
-  <!--top nav bar-->
-  <header class="admin-topbar">
-    <a href="#" class="admin-brand-link" onclick="handleLogoReturnHome()">
-      <!-- PICTURE: 'Classic.png' brand emblem in top bar -->
-      <img src="Classic.png" alt="SafeStay Emblem" class="admin-brand-logo" />
-      <div class="admin-brand-title">SafeStay <span>Connect</span></div>
-    </a>
-
-    <div class="admin-topbar-actions">
-      <!-- BUTTON: Admin_Home_Return_Btn (Returns to Landing Page) -->
-      <button type="button" id="Admin_Home_Return_Btn" class="btn-return-home" onclick="handleLogoReturnHome()">
-        ← Return Home
-      </button>
-    </div>
-  </header>
-
-  <!-- ==========================================================================
-       VIEW 1: ADMIN AUTHENTICATION SCREEN (SIGN IN / SIGN UP / FORGOT PASSWORD)
-       ========================================================================== -->
-  <section id="adminAuthScreen" class="admin-auth-screen">
-    <div class="admin-auth-card">
-      
-      <!-- Left decorative pane with official shield -->
-      <div class="auth-left-emblem-pane">
-        <div class="auth-emblem-holder">
-          <!-- PICTURE: 'Classic.png' large decorative shield emblem -->
-          <img src="Classic.png" alt="SafeStay Shield" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeTrace | Admin Management Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/brand.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body class="view-admin">
+    <!-- TOP NAVIGATION BAR -->
+    <header class="admin-topbar">
+      <a href="index.html" class="admin-brand-link" onclick="handleLogoReturnHome(event)">
+        <img src="Classic.png" alt="SafeStay Emblem" class="admin-brand-logo" />
+        <div class="admin-brand-title">SafeStay <span>Connect</span></div>
+        <div class="admin-workspace-wordmark">
+          <strong>Safe<span>Trace</span></strong>
+          <small>MSU-IIT SafeStay Connect</small>
         </div>
-        <h3>SafeStay Admin Portal</h3>
-        <p>Mindanao State University – Iligan Institute of Technology</p>
-      </div>
-
-      <!-- Right auth forms pane -->
-      <div class="auth-right-form-pane">
-        <h2 id="authHeadingTitle" class="auth-header-title">Welcome back, Admin</h2>
-        <p id="authSubtext" class="auth-subtext">Sign in to confirm inbound donations and manage inventory reserves.</p>
-
-        <!-- Toggle Tabs: Sign In / Sign Up -->
-        <div class="auth-toggle-tabs">
-          <!-- BUTTON: Admin_Auth_Switch_SignIn_Btn -->
-          <button type="button" id="Admin_Auth_Switch_SignIn_Btn" class="auth-tab-btn active" onclick="switchAuthMode('signin')">
-            Sign In
-          </button>
-          <!-- BUTTON: Admin_Auth_Switch_SignUp_Btn -->
-          <button type="button" id="Admin_Auth_Switch_SignUp_Btn" class="auth-tab-btn" onclick="switchAuthMode('signup')">
-            Sign Up
-          </button>
+        <div class="admin-brand-wordmark">
+          <strong>Safe<span>Trace</span></strong>
+          <small>MSU-IIT SafeStay Connect</small>
         </div>
+      </a>
 
-        <form id="adminAuthForm" onsubmit="handleAuthSubmit(event)">
-          
-          <div class="form-group">
-            <label for="adminEmailInput">MSU-IIT Email Address *</label>
-            <!-- Pre-seeded demo account: admin.safestay@g.msuiit.edu.ph -->
-            <input type="email" id="adminEmailInput" value="admin.safestay@g.msuiit.edu.ph" placeholder="your.name@g.msuiit.edu.ph" required />
-            <span class="email-hint-tag">Must use official @g.msuiit.edu.ph email</span>
-          </div>
-
-          <div class="form-group">
-            <label for="adminPasswordInput">Password *</label>
-            <input type="password" id="adminPasswordInput" value="AdminSafeStay2026!" placeholder="Enter your password" required />
-          </div>
-
-          <div id="signUpConfirmGroup" class="form-group hidden">
-            <label for="adminConfirmPasswordInput">Confirm Password *</label>
-            <input type="password" id="adminConfirmPasswordInput" placeholder="Confirm your password" />
-          </div>
-
-          <!-- BUTTON: Admin_Auth_Submit_Btn -->
-          <button type="submit" id="Admin_Auth_Submit_Btn" class="btn-auth-submit">
-            Sign In to Workspace
-          </button>
-
-          <!-- BUTTON: Admin_Forgot_Password_Btn -->
-          <button type="button" id="Admin_Forgot_Password_Btn" class="btn-forgot-password" onclick="openForgotPasswordModal()">
-            Forgot Password?
-          </button>
-        </form>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       VIEW 2: ADMIN WORKSPACE SHELL
-       ========================================================================== -->
-  <section id="adminWorkspaceLayout" class="admin-workspace-layout hidden">
-    
-    <!-- Left Navigation Sidebar -->
-    <aside class="admin-sidebar">
-      <div class="admin-sidebar-menu">
-        <div class="admin-sidebar-label">Management Navigation</div>
-        
-        <!-- BUTTON: Admin_Nav_Dashboard_Btn -->
-        <button type="button" id="Admin_Nav_Dashboard_Btn" class="admin-nav-tab-btn active" onclick="switchAdminTab('dashboard')">
-          📊 Dashboard Overview
-        </button>
-
-        <!-- BUTTON: Admin_Nav_Donations_Btn -->
-        <button type="button" id="Admin_Nav_Donations_Btn" class="admin-nav-tab-btn" onclick="switchAdminTab('donations')">
-          🎁 Donations Ledger
-        </button>
-
-        <!-- BUTTON: Admin_Nav_Inventory_Btn -->
-        <button type="button" id="Admin_Nav_Inventory_Btn" class="admin-nav-tab-btn" onclick="switchAdminTab('inventory')">
-          📦 Inventory & Stock
-        </button>
-
-        <!-- BUTTON: Admin_Nav_Distributions_Btn -->
-        <button type="button" id="Admin_Nav_Distributions_Btn" class="admin-nav-tab-btn" onclick="switchAdminTab('distributions')">
-          🚚 Distribution Logs
-        </button>
-
-        <!-- BUTTON: Admin_Nav_Campaigns_Btn (Dedicated Campaign & Media tab per request) -->
-        <button type="button" id="Admin_Nav_Campaigns_Btn" class="admin-nav-tab-btn" onclick="switchAdminTab('campaigns')">
-          📢 Campaigns & Media
+      <div class="admin-topbar-actions">
+        <button
+          type="button"
+          id="Admin_Home_Return_Btn"
+          class="btn-return-home"
+          onclick="handleLogoReturnHome()"
+        >
+          Exit
         </button>
       </div>
+    </header>
 
-      <!-- Bottom Profile & Logout -->
-      <div class="admin-sidebar-footer">
-        <div class="admin-profile-pill">
-          <div class="admin-avatar">AS</div>
-          <div class="admin-profile-info">
-            <strong id="activeAdminEmailDisplay">admin.safestay@g.msuiit.edu.ph</strong>
-            <small>MISSC Administrator</small>
+    <!-- ======================================================================
+       VIEW 1: ADMIN SIGN IN & REGISTER NEW ADMIN SCREEN
+       ====================================================================== -->
+    <section id="adminAuthScreen" class="admin-auth-screen">
+      <div class="admin-auth-card">
+        <div class="auth-left-emblem-pane">
+          <div class="auth-emblem-holder">
+            <img src="3d.png" alt="SafeTrace 3D Shield" />
           </div>
+          <h3>SafeStay Admin Portal</h3>
+          <p>Mindanao State University – Iligan Institute of Technology</p>
         </div>
 
-        <!-- BUTTON: Admin_SignOut_Btn -->
-        <button type="button" id="Admin_SignOut_Btn" class="btn-admin-signout" onclick="handleAdminSignOut()">
-          Sign Out of Workspace
-        </button>
-      </div>
-    </aside>
+        <div class="auth-right-form-pane">
+          <h2 id="authHeadingTitle" class="auth-header-title">
+            Welcome back, Admin
+          </h2>
+          <p id="authSubtext" class="auth-subtext">
+            Sign in to confirm inbound donations and manage inventory reserves.
+          </p>
 
-    <!-- Main Content Workspace Area -->
-    <main class="admin-main-canvas">
-      
-      <!-- TAB 1: DASHBOARD OVERVIEW -->
-      <div id="adminTabDashboard">
-        <div class="admin-page-header">
-          <div>
-            <h1>Operations Dashboard</h1>
-            <p>Real-time intake tracking, warehouse reserve indicators, and community outreach actions.</p>
-          </div>
-        </div>
-
-        <!-- 4 KPI Cards -->
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-top"><span>Total Pledges</span><span class="kpi-icon-badge">🎁</span></div>
-            <div class="kpi-number" id="kpiTotalDonations">0</div>
-            <div class="kpi-footer" id="kpiToReceiveCount">0 awaiting intake</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span>Live Stock Units</span><span class="kpi-icon-badge">📦</span></div>
-            <div class="kpi-number" id="kpiTotalStockUnits">0</div>
-            <div class="kpi-footer">Across verified warehouse categories</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span>Dispatches Logged</span><span class="kpi-icon-badge">🚚</span></div>
-            <div class="kpi-number" id="kpiTotalDispatches">0</div>
-            <div class="kpi-footer">Community outreach activities</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span>Active Drive</span><span class="kpi-icon-badge">📢</span></div>
-            <div class="kpi-number" style="font-size:18px; line-height:1.4;" id="kpiActiveDriveTitle">Loading...</div>
-            <div class="kpi-footer">Current student campaign</div>
-          </div>
-        </div>
-
-        <!-- Quick Operational Actions -->
-        <div style="margin-bottom:12px;">
-          <h3 style="font-size:15px; color:var(--brand-navy); font-weight:700;">Quick Operational Actions</h3>
-        </div>
-        <div class="quick-actions-row" style="margin-bottom:28px;">
-          
-          <!-- BUTTON: Dashboard_Edit_Drive_Btn (Replaced Record Inbound as requested, jumps straight to dedicated Campaigns tab) -->
-          <div class="quick-action-card-btn" id="Dashboard_Edit_Drive_Btn" onclick="switchAdminTab('campaigns')">
-            <div class="quick-action-icon">✏️</div>
-            <div class="quick-action-text">
-              <strong>Update Community Drive</strong>
-              <span>Edit active relief title, banner photo & description</span>
-            </div>
-          </div>
-
-          <!-- BUTTON: Admin_Dispatch_Relief_Btn -->
-          <div class="quick-action-card-btn" id="Admin_Dispatch_Relief_Btn" onclick="openDispatchModal()">
-            <div class="quick-action-icon">🚚</div>
-            <div class="quick-action-text">
-              <strong>Dispatch Supplies</strong>
-              <span>Deduct stock & log relief distribution</span>
-            </div>
-          </div>
-
-          <!-- BUTTON: Admin_Add_Inventory_Btn -->
-          <div class="quick-action-card-btn" id="Admin_Add_Inventory_Btn" onclick="openAddInventoryModal()">
-            <div class="quick-action-icon">📦</div>
-            <div class="quick-action-text">
-              <strong>Add Supply Category</strong>
-              <span>Track a new commodity in warehouse stock</span>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Recent Donations Snapshot Table -->
-        <div class="admin-card">
-          <div class="admin-card-header">
-            <h3>Recent Pledges & Intake (Awaiting Arrival)</h3>
-            <button class="btn-return-home" style="font-size:12px; padding:4px 12px;" onclick="switchAdminTab('donations')">
-              View Full Ledger →
+          <div class="auth-toggle-tabs">
+            <button
+              type="button"
+              id="Admin_Auth_Switch_SignIn_Btn"
+              class="auth-tab-btn active"
+              onclick="switchAuthMode('signin')"
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              id="Admin_Auth_Switch_SignUp_Btn"
+              class="auth-tab-btn"
+              onclick="switchAuthMode('signup')"
+            >
+              Sign Up
             </button>
           </div>
-          <div class="table-container">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Code</th>
-                  <th>Donor</th>
-                  <th>Pledged Item</th>
-                  <th>Units</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="dashboardRecentDonationsTbody">
-                <!-- Dynamically populated -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
 
-      <!-- TAB 2: DONATIONS LEDGER (WITH "MARK AS RECEIVED" BUTTON) -->
-      <div id="adminTabDonations" class="hidden">
-        <div class="admin-page-header">
-          <div>
-            <h1>Donations Ledger</h1>
-            <p>Review inbound pledges from donors. Clicking <strong>Mark as Received</strong> confirms physical arrival and credits warehouse stock.</p>
-          </div>
-        </div>
-
-        <div class="admin-card">
-          <div class="table-container">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Reference Code</th>
-                  <th>Donor Name / Org</th>
-                  <th>Pledged Commodity</th>
-                  <th>Quantity</th>
-                  <th>Date Logged</th>
-                  <th>Current Status</th>
-                  <th style="text-align:right;">Physical Intake Action</th>
-                </tr>
-              </thead>
-              <tbody id="adminFullDonationsTbody">
-                <!-- Dynamically populated -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 3: INVENTORY & STOCK -->
-      <div id="adminTabInventory" class="hidden">
-        <div class="admin-page-header">
-          <div>
-            <h1>Inventory & Stock Reserves</h1>
-            <p>Live inventory quantities automatically credited upon intake and deducted upon dispatch.</p>
-          </div>
-          <div class="header-actions-group">
-            <button type="button" class="btn-admin-action" onclick="openAddInventoryModal()">
-              + Add Supply Item
-            </button>
-          </div>
-        </div>
-
-        <div class="admin-card">
-          <div class="table-container">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Item Description</th>
-                  <th>Category</th>
-                  <th>Available Quantity (In Stock)</th>
-                  <th>Packaging Unit</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="adminFullInventoryTbody">
-                <!-- Dynamically populated -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 4: DISTRIBUTION & DISPATCHES -->
-      <div id="adminTabDistributions" class="hidden">
-        <div class="admin-page-header">
-          <div>
-            <h1>Distribution & Dispatches</h1>
-            <p>Historical log of relief provisions released to university dormitories and community evacuation centers.</p>
-          </div>
-          <div class="header-actions-group">
-            <button type="button" class="btn-admin-action" onclick="openDispatchModal()">
-              + Dispatch Relief
-            </button>
-          </div>
-        </div>
-
-        <div class="admin-card">
-          <div class="table-container">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Dispatch ID</th>
-                  <th>Relief Item</th>
-                  <th>Units Dispatched</th>
-                  <th>Beneficiary Initiative / Event</th>
-                  <th>Dispatch Date</th>
-                </tr>
-              </thead>
-              <tbody id="adminFullDistributionsTbody">
-                <!-- Dynamically populated -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 5: CAMPAIGNS & MEDIA (DEDICATED MANAGER FOR ACTIVE COMMUNITY DRIVE) -->
-      <div id="adminTabCampaigns" class="hidden">
-        <div class="admin-page-header">
-          <div>
-            <h1>Campaigns & Media Manager</h1>
-            <p>Update the active community drive displayed on the public transparency portal in real time.</p>
-          </div>
-        </div>
-
-        <div class="admin-card" style="max-width:760px;">
-          <div class="admin-card-header">
-            <h3>Active Community Relief Drive Settings</h3>
-          </div>
-          <div class="modal-body">
-            <form id="adminCampaignForm" onsubmit="handleUpdateDriveSubmit(event)">
-              
-              <div class="form-group">
-                <label for="campaignTitleInput">Campaign / Relief Drive Title *</label>
-                <input type="text" id="campaignTitleInput" required placeholder="e.g., Bagyong Paeng Student Boarder Relief Drive" />
-              </div>
-
-              <div class="form-group">
-                <label for="campaignDescInput">Drive Description & Mission *</label>
-                <textarea id="campaignDescInput" rows="3" required placeholder="Describe the active community initiative..."></textarea>
-              </div>
-
-              <div class="form-group">
-                <label for="campaignImageInput">Banner Image Filename / URL *</label>
-                <input type="text" id="campaignImageInput" value="bg_homepage.jpg" required placeholder="bg_homepage.jpg or image URL" />
-                <span class="email-hint-tag">Default: bg_homepage.jpg (or any uploaded photo file in your folder)</span>
-              </div>
-
-              <!-- BUTTON: Admin_Update_Drive_Btn -->
-              <button type="submit" id="Admin_Update_Drive_Btn" class="btn-admin-action" style="margin-top:10px;">
-                💾 Save & Update Active Community Drive
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-
-    </main>
-  </section>
-
-  <!-- ==========================================================================
-       MODAL 1: ADD INVENTORY ITEM
-       ========================================================================== -->
-  <div id="adminAddInventoryModal" class="modal-overlay hidden">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>Add New Inventory Supply</h3>
-        <button type="button" class="modal-close-icon-btn" onclick="closeAdminModals()">×</button>
-      </div>
-      <div class="modal-body">
-        <form id="adminAddInventoryForm" onsubmit="handleAddInventorySubmit(event)">
-          <div class="form-group">
-            <label for="newInvItemName">Item Name *</label>
-            <input type="text" id="newInvItemName" placeholder="e.g., Bottled Water, First Aid Kits" required />
-          </div>
-          <div class="form-group">
-            <label for="newInvCategory">Category *</label>
-            <select id="newInvCategory" required>
-              <option value="Food">Food</option>
-              <option value="Personal care">Personal care</option>
-              <option value="Bedding">Bedding</option>
-              <option value="Education">Education</option>
-              <option value="Medical">Medical</option>
-              <option value="General Relief" selected>General Relief</option>
-            </select>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <form id="adminAuthForm" onsubmit="handleAuthSubmit(event)">
             <div class="form-group">
-              <label for="newInvQuantity">Initial Stock *</label>
-              <input type="number" id="newInvQuantity" min="0" step="1" value="0" required />
+              <label for="adminEmailInput">Email</label>
+              <input
+                type="email"
+                id="adminEmailInput"
+                value="admin.safestay@g.msuiit.edu.ph"
+                placeholder="your.name@g.msuiit.edu.ph"
+                required
+              />
+              <span class="email-hint-tag">Must use official @g.msuiit.edu.ph email</span>
+            </div>
+
+            <div class="form-group">
+              <label for="adminPasswordInput">Password</label>
+              <input
+                type="password"
+                id="adminPasswordInput"
+                value="AdminSafeStay2026!"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+
+            <div id="signUpConfirmGroup" class="form-group hidden">
+              <label for="adminConfirmPasswordInput">Confirm Password</label>
+              <input
+                type="password"
+                id="adminConfirmPasswordInput"
+                placeholder="Confirm your password"
+              />
+            </div>
+
+            <button type="submit" id="Admin_Auth_Submit_Btn" class="btn-auth-submit">
+              Sign In →
+            </button>
+
+            <button
+              type="button"
+              id="Admin_Forgot_Password_Btn"
+              class="btn-forgot-password"
+              onclick="openForgotPasswordModal()"
+            >
+              Forgot Password?
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+       VIEW 2: ADMIN WORKSPACE SHELL (5 TABS MATCHING DIAGRAM 8)
+       ====================================================================== -->
+    <section id="adminWorkspaceLayout" class="admin-workspace-layout hidden">
+      <aside class="admin-sidebar">
+        <div class="admin-sidebar-menu">
+          <div class="admin-sidebar-label">Navigation</div>
+
+          <button
+            type="button"
+            id="Admin_Nav_Dashboard_Btn"
+            class="admin-nav-tab-btn active"
+            onclick="switchAdminTab('dashboard')"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+            </svg>
+            Dashboard
+          </button>
+
+          <button
+            type="button"
+            id="Admin_Nav_Donations_Btn"
+            class="admin-nav-tab-btn"
+            onclick="switchAdminTab('donations')"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21c-4.5 0-8-2.2-8-5v-1h16v1c0 2.8-3.5 5-8 5Z" />
+              <path d="M7 15v-3a5 5 0 0 1 10 0v3" />
+              <path d="M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
+            </svg>
+            Donations
+          </button>
+
+          <button
+            type="button"
+            id="Admin_Nav_Distributions_Btn"
+            class="admin-nav-tab-btn"
+            onclick="switchAdminTab('distributions')"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="4" width="14" height="12" rx="1" />
+              <polygon points="15 8 19.5 8 23 11.5 23 16 15 16 15 8" />
+              <circle cx="5.5" cy="18.5" r="2.2" />
+              <circle cx="18.5" cy="18.5" r="2.2" />
+            </svg>
+            Distribution Logs
+          </button>
+
+          <button
+            type="button"
+            id="Admin_Nav_Inventory_Btn"
+            class="admin-nav-tab-btn"
+            onclick="switchAdminTab('inventory')"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+              <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+            Inventory &amp; Stock
+          </button>
+
+          <button
+            type="button"
+            id="Admin_Nav_Campaigns_Btn"
+            class="admin-nav-tab-btn"
+            onclick="switchAdminTab('campaigns')"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="15" rx="2" />
+              <circle cx="8.5" cy="9.5" r="1.5" />
+              <path d="m21 15-5-5-7 7" />
+            </svg>
+            Campaigns &amp; Media
+          </button>
+        </div>
+
+        <div class="admin-sidebar-footer">
+          <div class="admin-profile-pill">
+            <div class="admin-avatar">AS</div>
+            <div class="admin-profile-info">
+              <strong id="activeAdminEmailDisplay">admin.safestay@g.msuiit.edu.ph</strong>
+              <small>MISSC Administrator</small>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="Admin_SignOut_Btn"
+            class="btn-admin-signout"
+            onclick="handleAdminSignOut()"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            Exit
+          </button>
+        </div>
+      </aside>
+
+      <main class="admin-main-canvas">
+        <!-- TAB 1: DASHBOARD -->
+        <div id="adminTabDashboard">
+          <div class="admin-page-header">
+            <div>
+              <span class="admin-page-eyebrow">Administrator Workspace</span>
+              <h1>Welcome back, Admin</h1>
+            </div>
+          </div>
+
+          <h3 class="admin-section-title">General Supply Overview</h3>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Total Donations</span></div>
+              <div class="kpi-number" id="kpiTotalDonations">0</div>
+              <div class="kpi-footer" id="kpiToReceiveCount">0 awaiting intake</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Inventory Stock Units</span></div>
+              <div class="kpi-number" id="kpiTotalStockUnits">0</div>
+              <div class="kpi-footer" id="kpiInventoryCount">0 supply categories</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Dispatched Records</span></div>
+              <div class="kpi-number" id="kpiTotalDispatches">0</div>
+              <div class="kpi-footer">Beneficiary Outreach Actions</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Stock Alerts</span></div>
+              <div class="kpi-number" id="kpiStockAlerts">0</div>
+              <div class="kpi-footer" id="kpiStockAlertsFooter">0 items below minimum threshold</div>
+            </div>
+          </div>
+
+          <!-- Middle Split: Recent Intake Donations + Inventory Buffer Alerts -->
+          <div class="dashboard-middle-grid">
+            <div class="admin-card dashboard-panel-card dashboard-intake-card">
+              <div class="admin-card-header">
+                <h3>Recent Intake Donations</h3>
+                <button
+                  type="button"
+                  class="btn-full-register"
+                  onclick="switchAdminTab('donations')"
+                >
+                  Full Register
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </button>
+              </div>
+              <div class="table-container dashboard-ruled-table-wrap">
+                <table class="admin-table dashboard-intake-table">
+                  <thead>
+                    <tr>
+                      <th>Ref Code</th>
+                      <th>Donor</th>
+                      <th>Contribution</th>
+                      <th>Type</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboardRecentDonationsTbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="admin-card dashboard-panel-card dashboard-alerts-card">
+              <div class="admin-card-header">
+                <h3>Inventory Buffer Alerts</h3>
+              </div>
+              <div class="buffer-alerts-body" id="adminBufferAlertsBody"></div>
+            </div>
+          </div>
+
+          <!-- Quick Operational Actions -->
+          <h3 class="admin-section-title">Quick Operational Actions</h3>
+          <div class="quick-actions-row">
+            <div
+              class="quick-action-card-btn"
+              id="Admin_Log_Inbound_Card_Btn"
+              onclick="openLogDonationModal()"
+            >
+              <div class="quick-action-text">
+                <strong>Log Inbound Donation</strong>
+                <span>Record received goods or cash donation</span>
+              </div>
+              <span class="quick-action-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </span>
+            </div>
+
+            <div
+              class="quick-action-card-btn"
+              id="Admin_Dispatch_Relief_Btn"
+              onclick="openDispatchModal()"
+            >
+              <div class="quick-action-text">
+                <strong>Dispatch Distribution</strong>
+                <span>Log relief delivery &amp; deduct inventory</span>
+              </div>
+              <span class="quick-action-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </span>
+            </div>
+
+            <div
+              class="quick-action-card-btn"
+              id="Admin_Add_Inventory_Btn"
+              onclick="openAddInventoryModal()"
+            >
+              <div class="quick-action-text">
+                <strong>Add Inventory Category</strong>
+                <span>Track a new essential relief supply</span>
+              </div>
+              <span class="quick-action-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: DONATIONS LEDGER -->
+        <div id="adminTabDonations" class="hidden">
+          <div class="admin-page-header">
+            <div>
+              <span class="admin-page-eyebrow">Administrator Workspace</span>
+              <h1>Donations Ledger</h1>
+            </div>
+            <div class="header-actions-group">
+              <button
+                type="button"
+                id="Admin_Log_Inbound_Header_Btn"
+                class="btn-admin-action"
+                onclick="openLogDonationModal()"
+              >
+                + Log Inbound Donation
+              </button>
+            </div>
+          </div>
+
+          <div class="admin-card ledger-blue-card">
+            <div class="table-container">
+              <table class="admin-table ledger-blue-table">
+                <thead>
+                  <tr>
+                    <th>Ref Code</th>
+                    <th>Donor</th>
+                    <th>Type</th>
+                    <th>Item / Amount</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminFullDonationsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: INVENTORY & SUPPLY -->
+        <div id="adminTabInventory" class="hidden">
+          <div class="admin-page-header">
+            <div>
+              <span class="admin-page-eyebrow">Administrator Workspace</span>
+              <h1>Inventory &amp; Supply</h1>
+            </div>
+            <div class="header-actions-group">
+              <button type="button" class="btn-admin-action" onclick="openAddInventoryModal()">
+                + Add Item
+              </button>
+            </div>
+          </div>
+
+          <div class="admin-card ledger-blue-card">
+            <div class="table-container">
+              <table class="admin-table ledger-blue-table">
+                <thead>
+                  <tr>
+                    <th>Item ID</th>
+                    <th>Item Name</th>
+                    <th>Category</th>
+                    <th>Available Stock</th>
+                    <th>Unit</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminFullInventoryTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: DISTRIBUTION LOGS -->
+        <div id="adminTabDistributions" class="hidden">
+          <div class="admin-page-header">
+            <div>
+              <span class="admin-page-eyebrow">Administrator Workspace</span>
+              <h1>Distribution &amp; Dispatches</h1>
+            </div>
+            <div class="header-actions-group">
+              <button type="button" class="btn-admin-action" onclick="openDispatchModal()">
+                + Dispatch Relief
+              </button>
+            </div>
+          </div>
+
+          <div class="admin-card ledger-blue-card">
+            <div class="table-container">
+              <table class="admin-table ledger-blue-table">
+                <thead>
+                  <tr>
+                    <th>Dispatch ID</th>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Beneficiary / Event</th>
+                    <th>Dispatch Date</th>
+                  </tr>
+                </thead>
+                <tbody id="adminFullDistributionsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: CAMPAIGNS & MEDIA (CURRENT / UPCOMING DRIVES) -->
+        <div id="adminTabCampaigns" class="hidden">
+          <div class="admin-page-header">
+            <div>
+              <span class="admin-page-eyebrow">Administrator Workspace</span>
+              <h1>Campaigns &amp; Media Manager</h1>
+            </div>
+          </div>
+
+          <div class="admin-card dashboard-panel-card" style="max-width: 760px;">
+            <div class="admin-card-header">
+              <h3>Relief Drive Settings</h3>
+            </div>
+            <div class="modal-body">
+              <form id="adminCampaignForm" onsubmit="handleUpdateDriveSubmit(event)">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="campaignTitleInput">Relief Drive Title *</label>
+                    <input
+                      type="text"
+                      id="campaignTitleInput"
+                      required
+                      placeholder="e.g., Bagyong Paeng Student Boarder Relief Drive"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="campaignStatusInput">Drive Status *</label>
+                    <select id="campaignStatusInput" required>
+                      <option value="Current">Current Drive</option>
+                      <option value="Upcoming">Upcoming Drive</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="campaignDescInput">Drive Description &amp; Mission *</label>
+                  <textarea
+                    id="campaignDescInput"
+                    rows="3"
+                    required
+                    placeholder="Describe the active or upcoming community relief drive..."
+                  ></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="campaignImageInput">Banner Photos (Multiple Slides Supported) *</label>
+                  <div class="campaign-media-input-row">
+                    <input
+                      type="text"
+                      id="campaignImageInput"
+                      placeholder="Image filename (e.g., bg_homepage.png) or URL"
+                    />
+                    <button
+                      type="button"
+                      id="Admin_Add_Campaign_Url_Btn"
+                      class="btn-admin-secondary"
+                      onclick="handleAddCampaignImageUrl()"
+                    >
+                      + Add Link
+                    </button>
+                    <button
+                      type="button"
+                      id="Admin_Upload_Campaign_Photo_Btn"
+                      class="btn-admin-secondary"
+                      onclick="document.getElementById('campaignFileUploadInput').click()"
+                    >
+                      Upload Photos
+                    </button>
+                    <input
+                      type="file"
+                      id="campaignFileUploadInput"
+                      accept="image/*"
+                      multiple
+                      class="hidden"
+                      onchange="handleCampaignPhotoFiles(event)"
+                    />
+                  </div>
+                  <span class="email-hint-tag">
+                    Add 1 or more photos. The Public Portal banner becomes scrollable/nextable automatically.
+                  </span>
+                  <div id="adminCampaignImagesPreview" class="campaign-media-preview-grid"></div>
+                </div>
+
+                <button type="submit" id="Admin_Update_Drive_Btn" class="btn-admin-action" style="margin-top: 10px;">
+                  Save &amp; Post Relief Drive
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <footer class="admin-workspace-footer">
+          SafeStay Connect: Web-Based Donation Inventory and Tracking Management System
+        </footer>
+      </main>
+    </section>
+
+    <!-- ======================================================================
+       MODAL 1: LOG INBOUND DONATION (GOODS OR CASH)
+       ====================================================================== -->
+    <div id="adminLogDonationModal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h3>Log Inbound Donation</h3>
+            <p class="modal-subtitle">Record a direct goods or cash donation into the ledger</p>
+          </div>
+          <button type="button" class="modal-close-icon-btn" onclick="closeAdminModals()">×</button>
+        </div>
+        <div class="modal-body">
+          <form id="adminLogDonationForm" onsubmit="handleLogDonationSubmit(event)">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="logDonorName">Donor Name *</label>
+                <input type="text" id="logDonorName" placeholder="e.g., Maria Santos" required />
+              </div>
+              <div class="form-group">
+                <label for="logDonationType">Donation Type *</label>
+                <select id="logDonationType" onchange="toggleLogDonationFields()" required>
+                  <option value="goods">Goods / Supplies</option>
+                  <option value="cash">Cash / Monetary</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="logGoodsFields">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="logItemName">Item Name *</label>
+                  <input type="text" id="logItemName" placeholder="e.g., Canned goods, Blankets" required />
+                </div>
+                <div class="form-group">
+                  <label for="logItemCategory">Category *</label>
+                  <select id="logItemCategory">
+                    <option value="Food">Food</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Personal care">Personal care</option>
+                    <option value="Bedding">Bedding</option>
+                    <option value="Education">Education</option>
+                    <option value="General Relief">General Relief</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="logItemQty">Quantity *</label>
+                  <input type="number" id="logItemQty" min="1" step="1" placeholder="10" required />
+                </div>
+                <div class="form-group">
+                  <label for="logItemUnit">Unit *</label>
+                  <input type="text" id="logItemUnit" value="pcs" placeholder="pcs, cans, packs" required />
+                </div>
+              </div>
+            </div>
+
+            <div id="logCashFields" class="hidden">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="logCashAmount">Cash Amount (₱) *</label>
+                  <input type="number" id="logCashAmount" min="1" step="any" placeholder="500" />
+                </div>
+                <div class="form-group">
+                  <label for="logCashChannel">Channel</label>
+                  <select id="logCashChannel">
+                    <option value="GCash">GCash</option>
+                    <option value="Landbank Transfer">Landbank Transfer</option>
+                    <option value="Cash at Hub">Cash at Hub</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="logDonationStatus">Intake Status *</label>
+              <select id="logDonationStatus" required>
+                <option value="Received">Received (Credit Inventory Immediately)</option>
+                <option value="To Receive">To Receive (Pending Arrival)</option>
+              </select>
+            </div>
+
+            <div class="modal-actions">
+              <button type="button" class="btn-modal-cancel" onclick="closeAdminModals()">Cancel</button>
+              <button type="submit" class="btn-modal-submit">Save Donation</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+       MODAL 2: ADD INVENTORY ITEM
+       ====================================================================== -->
+    <div id="adminAddInventoryModal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h3>Add Inventory Item</h3>
+            <p class="modal-subtitle">Track New Relief Supply</p>
+          </div>
+          <button type="button" class="modal-close-icon-btn" onclick="closeAdminModals()">×</button>
+        </div>
+        <div class="modal-body">
+          <form id="adminAddInventoryForm" onsubmit="handleAddInventorySubmit(event)">
+            <div class="form-group">
+              <label for="newInvItemName">Item / Resource Name *</label>
+              <input type="text" id="newInvItemName" placeholder="e.g. Canned Goods, Rice, Soap" required />
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="newInvCategory">Relief Category *</label>
+                <select id="newInvCategory" required>
+                  <option value="Food">Food</option>
+                  <option value="Clothing">Clothing</option>
+                  <option value="Personal care">Personal care</option>
+                  <option value="Bedding">Bedding</option>
+                  <option value="Education">Education</option>
+                  <option value="General Relief" selected>General Relief</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="newInvQuantity">Quantity *</label>
+                <input type="number" id="newInvQuantity" min="0" step="1" value="0" required />
+              </div>
             </div>
             <div class="form-group">
               <label for="newInvUnit">Packaging Unit *</label>
-              <input type="text" id="newInvUnit" value="units" placeholder="bottles, kits, pcs" required />
+              <input type="text" id="newInvUnit" value="pcs" placeholder="bottles, kits, pcs" required />
             </div>
+            <div class="modal-actions">
+              <button type="button" class="btn-modal-cancel" onclick="closeAdminModals()">Cancel</button>
+              <button type="submit" class="btn-modal-submit">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+       MODAL 3: DISPATCH RELIEF SUPPLIES
+       ====================================================================== -->
+    <div id="adminDispatchModal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h3>Dispatch Relief Supplies</h3>
+            <p class="modal-subtitle">Log relief delivery &amp; deduct inventory</p>
           </div>
-          <button type="submit" class="btn-admin-action" style="width:100%; margin-top:8px;">
-            Save to Inventory Reserves
+          <button type="button" class="modal-close-icon-btn" onclick="closeAdminModals()">×</button>
+        </div>
+        <div class="modal-body">
+          <form id="adminDispatchForm" onsubmit="handleDispatchSubmit(event)">
+            <div class="form-group">
+              <label for="dispatchBeneficiaryInput">Beneficiary / Event *</label>
+              <input type="text" id="dispatchBeneficiaryInput" placeholder="e.g. Brgy. Acmac Relief Drive" required />
+            </div>
+            <div class="form-group">
+              <label for="dispatchItemSelect">Item Description *</label>
+              <select id="dispatchItemSelect" required></select>
+            </div>
+            <div class="form-group">
+              <label for="dispatchQuantityInput">Quantity Dispatched *</label>
+              <input type="number" id="dispatchQuantityInput" min="1" step="1" placeholder="10" required />
+            </div>
+            <div class="modal-actions">
+              <button type="button" class="btn-modal-cancel" onclick="closeAdminModals()">Cancel</button>
+              <button type="submit" class="btn-modal-submit">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+       MODAL 4: FORGOT PASSWORD INSTRUCTIONS
+       ====================================================================== -->
+    <div id="adminForgotPasswordModal" class="modal-overlay hidden">
+      <div class="modal-card" style="max-width: 440px;">
+        <div class="modal-header">
+          <h3>Reset Admin Credentials</h3>
+          <button type="button" class="modal-close-icon-btn" onclick="closeAdminModals()">×</button>
+        </div>
+        <div class="modal-body" style="text-align: center;">
+          <h4 style="font-size: 16px; color: var(--brand-navy); margin-bottom: 8px;">
+            Password Reset Verification
+          </h4>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px;">
+            For security, administrative password resets are handled through the
+            MSU-IIT Google Workspace administrator. Contact
+            <strong>ssc.missc@g.msuiit.edu.ph</strong>.
+          </p>
+          <button type="button" class="btn-admin-action" style="width: 100%;" onclick="closeAdminModals()">
+            Understood
           </button>
-        </form>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- ==========================================================================
-       MODAL 2: DISPATCH RELIEF (DEDUCTS STOCK)
-       ========================================================================== -->
-  <div id="adminDispatchModal" class="modal-overlay hidden">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>Dispatch Relief Supplies</h3>
-        <button type="button" class="modal-close-icon-btn" onclick="closeAdminModals()">×</button>
-      </div>
-      <div class="modal-body">
-        <form id="adminDispatchForm" onsubmit="handleDispatchSubmit(event)">
-          <div class="form-group">
-            <label for="dispatchItemSelect">Select Supply from Inventory *</label>
-            <select id="dispatchItemSelect" required>
-              <!-- Dynamically populated with available quantities -->
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="dispatchQuantityInput">Units to Dispatch *</label>
-            <input type="number" id="dispatchQuantityInput" min="1" step="1" placeholder="10" required />
-          </div>
-          <div class="form-group">
-            <label for="dispatchBeneficiaryInput">Beneficiary Community / Event *</label>
-            <input type="text" id="dispatchBeneficiaryInput" placeholder="e.g., Barangay San Miguel Evacuation Center" required />
-          </div>
-          <button type="submit" class="btn-admin-action" style="width:100%; margin-top:8px;">
-            Confirm Dispatch & Deduct Stock
-          </button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==========================================================================
-       MODAL 3: FORGOT PASSWORD INSTRUCTIONS
-       ========================================================================== -->
-  <div id="adminForgotPasswordModal" class="modal-overlay hidden">
-    <div class="modal-card" style="max-width:440px;">
-      <div class="modal-header">
-        <h3>Reset Admin Credentials</h3>
-        <button type="button" class="modal-close-icon-btn" onclick="closeAdminModals()">×</button>
-      </div>
-      <div class="modal-body" style="text-align:center;">
-        <div style="font-size:32px; margin-bottom:12px;">🔑</div>
-        <h4 style="font-size:16px; color:var(--brand-navy); margin-bottom:8px;">Password Reset Verification</h4>
-        <p style="font-size:13px; color:var(--text-muted); line-height:1.7; margin-bottom:20px;">
-          For security, administrative password reset requests are handled through the MSU-IIT Google Workspace administrator. Please contact your IT coordinator at <strong>coo.misc@g.msuit.edu.ph</strong>.
-        </p>
-        <button type="button" class="btn-admin-action" style="width:100%;" onclick="closeAdminModals()">
-          Understood
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==========================================================================
-       JAVASCRIPT: ADMIN DATA LOGIC, AUTH & REAL-TIME RECONCILIATION
-       ========================================================================== -->
-  <!-- SCRIPT: Shared state & localStorage (must load first) -->
-  <script src="js/data.js"></script>
-  <!-- SCRIPT: Admin workspace logic -->
-  <script src="js/admin.js"></script>
-</body>
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
 </html>
