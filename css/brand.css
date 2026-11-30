@@ -1,6 +1,6 @@
 /* ==========================================================================
    css/brand.css : OFFICIAL BRANDKIT (variables, resets) + SHARED COMPONENTS (modals, badges, forms...)
-   Loaded by: index.html, donor.html, admin.html
+   Loaded by: index.html (Donor Portal) and admin.html (Admin Portal)
    ========================================================================== */
 :root {
   /* COLOR 1: Deep Navy Blue (#122464) - Core brand canvas & sidebar elements */
