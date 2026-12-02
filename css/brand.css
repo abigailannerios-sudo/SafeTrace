@@ -1,0 +1,276 @@
+/* ==========================================================================
+   css/brand.css : OFFICIAL BRANDKIT (variables, resets) + SHARED COMPONENTS (modals, badges, forms...)
+   Loaded by: index.html (Donor Portal) and admin.html (Admin Portal)
+   ========================================================================== */
+:root {
+  /* COLOR 1: Deep Navy Blue (#122464) - Core brand canvas & sidebar elements */
+  --brand-navy: #122464;
+
+  /* COLOR 2: Vibrant Blue (#1D74B3) - Primary actions, active highlights & banners */
+  --brand-blue: #1D74B3;
+
+  /* COLOR 3: Pure White (#FFFFFF) - Cards, typography & surfaces */
+  --brand-white: #FFFFFF;
+
+  /* COLOR 4: Cyan Accent (#A0D7E7) - Subtle borders, highlights & active pills */
+  --brand-cyan: #A0D7E7;
+
+  /* COLOR 5: Gold (#D98E16) - "To Receive" pending badges & warning alerts */
+  --brand-gold: #D98E16;
+
+  /* Neutral UI & Status Colors */
+  --surface-page: #F4F8FC;
+  --surface-border: #DCE6F2;
+  --surface-card-border: #CFE0F0;
+  --text-main: #1E2659;
+  --text-body: #334155;
+  --text-muted: #64748B;
+  --status-green: #166534;
+  --status-green-bg: #DCFCE7;
+  --status-gold: #B45309;
+  --status-gold-bg: #FEF3C7;
+  --status-red: #991B1B;
+  --status-red-bg: #FEE2E2;
+
+  /* Translucent glass fills for frosted panels (used by the landing page) */
+  --glass-surface: rgba(18, 36, 100, 0.62);
+  --glass-stroke: rgba(255, 255, 255, 0.2);
+
+  /* Shared Workspace Shell Tokens (Unified across Donor & Admin) */
+  --topbar-height: 74px;
+  --sidebar-width: 246px;
+  --card-radius: 14px;
+  --control-radius: 10px;
+}
+
+/* Universal reset shared by every page */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Smooth anchor scrolling (landing page navigation links) */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Page base: each page paints its own background in its own stylesheet */
+body {
+  font-family: "Poppins", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+/* Utility: hides a screen, tab or modal */
+.hidden {
+  display: none !important;
+}
+
+/* ##########################################################################
+   SHARED COMPONENTS (identical on the Donor and Admin pages)
+   ########################################################################## */
+
+/* ==========================================================================
+   TOP NAVIGATION BAR
+   ========================================================================== */
+/* BUTTON: Donor_Home_Return_Btn */
+.btn-return-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--brand-blue);
+  border: 1.5px solid var(--brand-blue);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-return-home:hover {
+  background: var(--brand-blue);
+  color: var(--brand-white);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   TABLES & STATUS BADGES
+   ========================================================================== */
+.table-container {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.table-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+/* Badges */
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.badge-to-receive {
+  background: var(--status-gold-bg);
+  color: var(--status-gold);
+  border: 1px solid #fde68a;
+}
+
+.badge-received {
+  background: var(--status-green-bg);
+  color: var(--status-green);
+  border: 1px solid #bbf7d0;
+}
+
+.badge-distributed {
+  background: var(--status-red-bg);
+  color: var(--status-red);
+  border: 1px solid #fecaca;
+}
+
+/* Form Fields */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.form-group label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  border: 1.5px solid var(--surface-border);
+  background: var(--brand-white);
+  border-radius: var(--control-radius);
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-main);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #94a3b8;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--brand-blue);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(29, 116, 179, 0.14);
+}
+
+/* ==========================================================================
+   MODAL DIALOGS
+   ========================================================================== */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalCardPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 29, 77, 0.56);
+  backdrop-filter: blur(5px);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: modalFadeIn 0.18s ease-out;
+}
+
+.modal-card {
+  background: var(--brand-white);
+  border-radius: 16px;
+  width: min(100%, 540px);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 22px 54px rgba(15, 29, 77, 0.28);
+  border: 1px solid var(--surface-border);
+  position: relative;
+  animation: modalCardPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--surface-border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.modal-header h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.modal-body {
+  padding: 22px 24px 24px;
+}
