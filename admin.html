@@ -16,7 +16,11 @@
   <body class="view-admin">
     <!-- TOP NAVIGATION BAR -->
     <header class="admin-topbar">
-      <a href="index.html" class="admin-brand-link" onclick="handleLogoReturnHome(event)">
+      <a
+        href="index.html"
+        class="admin-brand-link"
+        onclick="handleLogoReturnHome(event)"
+      >
         <img src="Classic.png" alt="SafeStay Emblem" class="admin-brand-logo" />
         <div class="admin-brand-title">SafeStay <span>Connect</span></div>
         <div class="admin-workspace-wordmark">
@@ -50,8 +54,6 @@
           <div class="auth-emblem-holder">
             <img src="3d.png" alt="SafeTrace 3D Shield" />
           </div>
-          <h3>SafeStay Admin Portal</h3>
-          <p>Mindanao State University – Iligan Institute of Technology</p>
         </div>
 
         <div class="auth-right-form-pane">
@@ -91,7 +93,9 @@
                 placeholder="your.name@g.msuiit.edu.ph"
                 required
               />
-              <span class="email-hint-tag">Must use official @g.msuiit.edu.ph email</span>
+              <span class="email-hint-tag"
+                >Must use official @g.msuiit.edu.ph email</span
+              >
             </div>
 
             <div class="form-group">
@@ -114,7 +118,11 @@
               />
             </div>
 
-            <button type="submit" id="Admin_Auth_Submit_Btn" class="btn-auth-submit">
+            <button
+              type="submit"
+              id="Admin_Auth_Submit_Btn"
+              class="btn-auth-submit"
+            >
               Sign In →
             </button>
 
@@ -145,7 +153,14 @@
             class="admin-nav-tab-btn active"
             onclick="switchAdminTab('dashboard')"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <rect x="3" y="3" width="7" height="7" rx="1" />
               <rect x="14" y="3" width="7" height="7" rx="1" />
               <rect x="14" y="14" width="7" height="7" rx="1" />
@@ -160,7 +175,14 @@
             class="admin-nav-tab-btn"
             onclick="switchAdminTab('donations')"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <path d="M12 21c-4.5 0-8-2.2-8-5v-1h16v1c0 2.8-3.5 5-8 5Z" />
               <path d="M7 15v-3a5 5 0 0 1 10 0v3" />
               <path d="M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
@@ -174,7 +196,14 @@
             class="admin-nav-tab-btn"
             onclick="switchAdminTab('distributions')"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <rect x="1" y="4" width="14" height="12" rx="1" />
               <polygon points="15 8 19.5 8 23 11.5 23 16 15 16 15 8" />
               <circle cx="5.5" cy="18.5" r="2.2" />
@@ -189,8 +218,17 @@
             class="admin-nav-tab-btn"
             onclick="switchAdminTab('inventory')"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+              />
               <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
               <line x1="12" y1="22.08" x2="12" y2="12" />
             </svg>
@@ -203,7 +241,14 @@
             class="admin-nav-tab-btn"
             onclick="switchAdminTab('campaigns')"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <rect x="3" y="4" width="18" height="15" rx="2" />
               <circle cx="8.5" cy="9.5" r="1.5" />
               <path d="m21 15-5-5-7 7" />
@@ -216,7 +261,9 @@
           <div class="admin-profile-pill">
             <div class="admin-avatar">AS</div>
             <div class="admin-profile-info">
-              <strong id="activeAdminEmailDisplay">admin.safestay@g.msuiit.edu.ph</strong>
+              <strong id="activeAdminEmailDisplay"
+                >admin.safestay@g.msuiit.edu.ph</strong
+              >
               <small>MISSC Administrator</small>
             </div>
           </div>
@@ -227,7 +274,14 @@
             class="btn-admin-signout"
             onclick="handleAdminSignOut()"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
               <polyline points="16 17 21 12 16 7" />
               <line x1="21" y1="12" x2="9" y2="12" />
@@ -253,12 +307,16 @@
             <div class="kpi-card">
               <div class="kpi-top"><span>Total Donations</span></div>
               <div class="kpi-number" id="kpiTotalDonations">0</div>
-              <div class="kpi-footer" id="kpiToReceiveCount">0 awaiting intake</div>
+              <div class="kpi-footer" id="kpiToReceiveCount">
+                0 awaiting intake
+              </div>
             </div>
             <div class="kpi-card">
               <div class="kpi-top"><span>Inventory Stock Units</span></div>
               <div class="kpi-number" id="kpiTotalStockUnits">0</div>
-              <div class="kpi-footer" id="kpiInventoryCount">0 supply categories</div>
+              <div class="kpi-footer" id="kpiInventoryCount">
+                0 supply categories
+              </div>
             </div>
             <div class="kpi-card">
               <div class="kpi-top"><span>Dispatched Records</span></div>
@@ -268,7 +326,9 @@
             <div class="kpi-card">
               <div class="kpi-top"><span>Stock Alerts</span></div>
               <div class="kpi-number" id="kpiStockAlerts">0</div>
-              <div class="kpi-footer" id="kpiStockAlertsFooter">0 items below minimum threshold</div>
+              <div class="kpi-footer" id="kpiStockAlertsFooter">
+                0 items below minimum threshold
+              </div>
             </div>
           </div>
 
@@ -283,7 +343,14 @@
                   onclick="switchAdminTab('donations')"
                 >
                   Full Register
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="12 5 19 12 12 19" />
                   </svg>
@@ -327,7 +394,14 @@
                 <span>Record received goods or cash donation</span>
               </div>
               <span class="quick-action-arrow">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
@@ -344,7 +418,14 @@
                 <span>Log relief delivery &amp; deduct inventory</span>
               </div>
               <span class="quick-action-arrow">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
@@ -361,7 +442,14 @@
                 <span>Track a new essential relief supply</span>
               </div>
               <span class="quick-action-arrow">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
@@ -417,7 +505,11 @@
               <h1>Inventory &amp; Supply</h1>
             </div>
             <div class="header-actions-group">
-              <button type="button" class="btn-admin-action" onclick="openAddInventoryModal()">
+              <button
+                type="button"
+                class="btn-admin-action"
+                onclick="openAddInventoryModal()"
+              >
                 + Add Item
               </button>
             </div>
@@ -450,7 +542,11 @@
               <h1>Distribution &amp; Dispatches</h1>
             </div>
             <div class="header-actions-group">
-              <button type="button" class="btn-admin-action" onclick="openDispatchModal()">
+              <button
+                type="button"
+                class="btn-admin-action"
+                onclick="openDispatchModal()"
+              >
                 + Dispatch Relief
               </button>
             </div>
@@ -483,12 +579,15 @@
             </div>
           </div>
 
-          <div class="admin-card dashboard-panel-card" style="max-width: 760px;">
+          <div class="admin-card dashboard-panel-card" style="max-width: 760px">
             <div class="admin-card-header">
               <h3>Relief Drive Settings</h3>
             </div>
             <div class="modal-body">
-              <form id="adminCampaignForm" onsubmit="handleUpdateDriveSubmit(event)">
+              <form
+                id="adminCampaignForm"
+                onsubmit="handleUpdateDriveSubmit(event)"
+              >
                 <div class="form-row-2">
                   <div class="form-group">
                     <label for="campaignTitleInput">Relief Drive Title *</label>
@@ -509,7 +608,9 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="campaignDescInput">Drive Description &amp; Mission *</label>
+                  <label for="campaignDescInput"
+                    >Drive Description &amp; Mission *</label
+                  >
                   <textarea
                     id="campaignDescInput"
                     rows="3"
@@ -519,7 +620,9 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="campaignImageInput">Banner Photos (Multiple Slides Supported) *</label>
+                  <label for="campaignImageInput"
+                    >Banner Photos (Multiple Slides Supported) *</label
+                  >
                   <div class="campaign-media-input-row">
                     <input
                       type="text"
@@ -538,7 +641,11 @@
                       type="button"
                       id="Admin_Upload_Campaign_Photo_Btn"
                       class="btn-admin-secondary"
-                      onclick="document.getElementById('campaignFileUploadInput').click()"
+                      onclick="
+                        document
+                          .getElementById('campaignFileUploadInput')
+                          .click()
+                      "
                     >
                       Upload Photos
                     </button>
@@ -552,12 +659,21 @@
                     />
                   </div>
                   <span class="email-hint-tag">
-                    Add 1 or more photos. The Public Portal banner becomes scrollable/nextable automatically.
+                    Add 1 or more photos. The Public Portal banner becomes
+                    scrollable/nextable automatically.
                   </span>
-                  <div id="adminCampaignImagesPreview" class="campaign-media-preview-grid"></div>
+                  <div
+                    id="adminCampaignImagesPreview"
+                    class="campaign-media-preview-grid"
+                  ></div>
                 </div>
 
-                <button type="submit" id="Admin_Update_Drive_Btn" class="btn-admin-action" style="margin-top: 10px;">
+                <button
+                  type="submit"
+                  id="Admin_Update_Drive_Btn"
+                  class="btn-admin-action"
+                  style="margin-top: 10px"
+                >
                   Save &amp; Post Relief Drive
                 </button>
               </form>
@@ -566,7 +682,8 @@
         </div>
 
         <footer class="admin-workspace-footer">
-          SafeStay Connect: Web-Based Donation Inventory and Tracking Management System
+          SafeStay Connect: Web-Based Donation Inventory and Tracking Management
+          System
         </footer>
       </main>
     </section>
@@ -579,20 +696,40 @@
         <div class="modal-header">
           <div>
             <h3>Log Inbound Donation</h3>
-            <p class="modal-subtitle">Record a direct goods or cash donation into the ledger</p>
+            <p class="modal-subtitle">
+              Record a direct goods or cash donation into the ledger
+            </p>
           </div>
-          <button type="button" class="modal-close-icon-btn" onclick="closeAdminModals()">×</button>
+          <button
+            type="button"
+            class="modal-close-icon-btn"
+            onclick="closeAdminModals()"
+          >
+            ×
+          </button>
         </div>
         <div class="modal-body">
-          <form id="adminLogDonationForm" onsubmit="handleLogDonationSubmit(event)">
+          <form
+            id="adminLogDonationForm"
+            onsubmit="handleLogDonationSubmit(event)"
+          >
             <div class="form-row-2">
               <div class="form-group">
                 <label for="logDonorName">Donor Name *</label>
-                <input type="text" id="logDonorName" placeholder="e.g., Maria Santos" required />
+                <input
+                  type="text"
+                  id="logDonorName"
+                  placeholder="e.g., Maria Santos"
+                  required
+                />
               </div>
               <div class="form-group">
                 <label for="logDonationType">Donation Type *</label>
-                <select id="logDonationType" onchange="toggleLogDonationFields()" required>
+                <select
+                  id="logDonationType"
+                  onchange="toggleLogDonationFields()"
+                  required
+                >
                   <option value="goods">Goods / Supplies</option>
                   <option value="cash">Cash / Monetary</option>
                 </select>
@@ -603,7 +740,12 @@
               <div class="form-row-2">
                 <div class="form-group">
                   <label for="logItemName">Item Name *</label>
-                  <input type="text" id="logItemName" placeholder="e.g., Canned goods, Blankets" required />
+                  <input
+                    type="text"
+                    id="logItemName"
+                    placeholder="e.g., Canned goods, Blankets"
+                    required
+                  />
                 </div>
                 <div class="form-group">
                   <label for="logItemCategory">Category *</label>
@@ -620,11 +762,24 @@
               <div class="form-row-2">
                 <div class="form-group">
                   <label for="logItemQty">Quantity *</label>
-                  <input type="number" id="logItemQty" min="1" step="1" placeholder="10" required />
+                  <input
+                    type="number"
+                    id="logItemQty"
+                    min="1"
+                    step="1"
+                    placeholder="10"
+                    required
+                  />
                 </div>
                 <div class="form-group">
                   <label for="logItemUnit">Unit *</label>
-                  <input type="text" id="logItemUnit" value="pcs" placeholder="pcs, cans, packs" required />
+                  <input
+                    type="text"
+                    id="logItemUnit"
+                    value="pcs"
+                    placeholder="pcs, cans, packs"
+                    required
+                  />
                 </div>
               </div>
             </div>
@@ -633,7 +788,13 @@
               <div class="form-row-2">
                 <div class="form-group">
                   <label for="logCashAmount">Cash Amount (₱) *</label>
-                  <input type="number" id="logCashAmount" min="1" step="any" placeholder="500" />
+                  <input
+                    type="number"
+                    id="logCashAmount"
+                    min="1"
+                    step="any"
+                    placeholder="500"
+                  />
                 </div>
                 <div class="form-group">
                   <label for="logCashChannel">Channel</label>
@@ -649,14 +810,24 @@
             <div class="form-group">
               <label for="logDonationStatus">Intake Status *</label>
               <select id="logDonationStatus" required>
-                <option value="Received">Received (Credit Inventory Immediately)</option>
+                <option value="Received">
+                  Received (Credit Inventory Immediately)
+                </option>
                 <option value="To Receive">To Receive (Pending Arrival)</option>
               </select>
             </div>
 
             <div class="modal-actions">
-              <button type="button" class="btn-modal-cancel" onclick="closeAdminModals()">Cancel</button>
-              <button type="submit" class="btn-modal-submit">Save Donation</button>
+              <button
+                type="button"
+                class="btn-modal-cancel"
+                onclick="closeAdminModals()"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn-modal-submit">
+                Save Donation
+              </button>
             </div>
           </form>
         </div>
@@ -673,13 +844,27 @@
             <h3>Add Inventory Item</h3>
             <p class="modal-subtitle">Track New Relief Supply</p>
           </div>
-          <button type="button" class="modal-close-icon-btn" onclick="closeAdminModals()">×</button>
+          <button
+            type="button"
+            class="modal-close-icon-btn"
+            onclick="closeAdminModals()"
+          >
+            ×
+          </button>
         </div>
         <div class="modal-body">
-          <form id="adminAddInventoryForm" onsubmit="handleAddInventorySubmit(event)">
+          <form
+            id="adminAddInventoryForm"
+            onsubmit="handleAddInventorySubmit(event)"
+          >
             <div class="form-group">
               <label for="newInvItemName">Item / Resource Name *</label>
-              <input type="text" id="newInvItemName" placeholder="e.g. Canned Goods, Rice, Soap" required />
+              <input
+                type="text"
+                id="newInvItemName"
+                placeholder="e.g. Canned Goods, Rice, Soap"
+                required
+              />
             </div>
             <div class="form-row-2">
               <div class="form-group">
@@ -690,20 +875,41 @@
                   <option value="Personal care">Personal care</option>
                   <option value="Bedding">Bedding</option>
                   <option value="Education">Education</option>
-                  <option value="General Relief" selected>General Relief</option>
+                  <option value="General Relief" selected>
+                    General Relief
+                  </option>
                 </select>
               </div>
               <div class="form-group">
                 <label for="newInvQuantity">Quantity *</label>
-                <input type="number" id="newInvQuantity" min="0" step="1" value="0" required />
+                <input
+                  type="number"
+                  id="newInvQuantity"
+                  min="0"
+                  step="1"
+                  value="0"
+                  required
+                />
               </div>
             </div>
             <div class="form-group">
               <label for="newInvUnit">Packaging Unit *</label>
-              <input type="text" id="newInvUnit" value="pcs" placeholder="bottles, kits, pcs" required />
+              <input
+                type="text"
+                id="newInvUnit"
+                value="pcs"
+                placeholder="bottles, kits, pcs"
+                required
+              />
             </div>
             <div class="modal-actions">
-              <button type="button" class="btn-modal-cancel" onclick="closeAdminModals()">Cancel</button>
+              <button
+                type="button"
+                class="btn-modal-cancel"
+                onclick="closeAdminModals()"
+              >
+                Cancel
+              </button>
               <button type="submit" class="btn-modal-submit">Submit</button>
             </div>
           </form>
@@ -719,15 +925,30 @@
         <div class="modal-header">
           <div>
             <h3>Dispatch Relief Supplies</h3>
-            <p class="modal-subtitle">Log relief delivery &amp; deduct inventory</p>
+            <p class="modal-subtitle">
+              Log relief delivery &amp; deduct inventory
+            </p>
           </div>
-          <button type="button" class="modal-close-icon-btn" onclick="closeAdminModals()">×</button>
+          <button
+            type="button"
+            class="modal-close-icon-btn"
+            onclick="closeAdminModals()"
+          >
+            ×
+          </button>
         </div>
         <div class="modal-body">
           <form id="adminDispatchForm" onsubmit="handleDispatchSubmit(event)">
             <div class="form-group">
-              <label for="dispatchBeneficiaryInput">Beneficiary / Event *</label>
-              <input type="text" id="dispatchBeneficiaryInput" placeholder="e.g. Brgy. Acmac Relief Drive" required />
+              <label for="dispatchBeneficiaryInput"
+                >Beneficiary / Event *</label
+              >
+              <input
+                type="text"
+                id="dispatchBeneficiaryInput"
+                placeholder="e.g. Brgy. Acmac Relief Drive"
+                required
+              />
             </div>
             <div class="form-group">
               <label for="dispatchItemSelect">Item Description *</label>
@@ -735,10 +956,23 @@
             </div>
             <div class="form-group">
               <label for="dispatchQuantityInput">Quantity Dispatched *</label>
-              <input type="number" id="dispatchQuantityInput" min="1" step="1" placeholder="10" required />
+              <input
+                type="number"
+                id="dispatchQuantityInput"
+                min="1"
+                step="1"
+                placeholder="10"
+                required
+              />
             </div>
             <div class="modal-actions">
-              <button type="button" class="btn-modal-cancel" onclick="closeAdminModals()">Cancel</button>
+              <button
+                type="button"
+                class="btn-modal-cancel"
+                onclick="closeAdminModals()"
+              >
+                Cancel
+              </button>
               <button type="submit" class="btn-modal-submit">Submit</button>
             </div>
           </form>
@@ -750,21 +984,45 @@
        MODAL 4: FORGOT PASSWORD INSTRUCTIONS
        ====================================================================== -->
     <div id="adminForgotPasswordModal" class="modal-overlay hidden">
-      <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-card" style="max-width: 440px">
         <div class="modal-header">
           <h3>Reset Admin Credentials</h3>
-          <button type="button" class="modal-close-icon-btn" onclick="closeAdminModals()">×</button>
+          <button
+            type="button"
+            class="modal-close-icon-btn"
+            onclick="closeAdminModals()"
+          >
+            ×
+          </button>
         </div>
-        <div class="modal-body" style="text-align: center;">
-          <h4 style="font-size: 16px; color: var(--brand-navy); margin-bottom: 8px;">
+        <div class="modal-body" style="text-align: center">
+          <h4
+            style="
+              font-size: 16px;
+              color: var(--brand-navy);
+              margin-bottom: 8px;
+            "
+          >
             Password Reset Verification
           </h4>
-          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px;">
+          <p
+            style="
+              font-size: 13px;
+              color: var(--text-muted);
+              line-height: 1.7;
+              margin-bottom: 20px;
+            "
+          >
             For security, administrative password resets are handled through the
             MSU-IIT Google Workspace administrator. Contact
             <strong>ssc.missc@g.msuiit.edu.ph</strong>.
           </p>
-          <button type="button" class="btn-admin-action" style="width: 100%;" onclick="closeAdminModals()">
+          <button
+            type="button"
+            class="btn-admin-action"
+            style="width: 100%"
+            onclick="closeAdminModals()"
+          >
             Understood
           </button>
         </div>
