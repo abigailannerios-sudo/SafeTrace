@@ -1,6 +1,10 @@
-__pycache__/
-*.py[cod]
-.venv/
-venv/
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local environment / temporary test files
+*.log
 .env
-safestay.db
+.env.*
