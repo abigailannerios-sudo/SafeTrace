@@ -25,5 +25,5 @@
 │   ├── donor.js           # Donor pledges, QR zoom, carousel & reference tracker
 │   └── admin.js           # Admin auth, KPIs, intake, stock updates & dispatches
 ├── Classic.png            # SafeTrace flat shield logo
-├── 3d.jpg                 # SafeTrace 3D shield logo
+├── 3d.png                 # SafeTrace 3D shield logo
 └── bg_homepage.jpg        # Default campaign banner image
